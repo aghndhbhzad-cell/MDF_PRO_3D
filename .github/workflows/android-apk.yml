@@ -22,8 +22,6 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: نصب Android SDK
-        uses: android-actions/setup-android@v3
 
       - name: آماده‌سازی Gradle
         uses: gradle/actions/setup-gradle@v4
@@ -37,8 +35,6 @@ jobs:
           test -n "$ZIP"
           unzip -q "$ZIP" -d source
 
-      - name: ساخت APK
-        working-directory: source/mdf_pro_3d
         run: gradle --no-daemon assembleDebug
 
       - name: ذخیره فایل نصب
