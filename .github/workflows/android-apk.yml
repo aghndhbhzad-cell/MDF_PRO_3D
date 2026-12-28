@@ -1,0 +1,41 @@
+name: Build MDF PRO 3D
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: دریافت پروژه
+        uses: actions/checkout@v4
+
+      - name: نصب Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: نصب Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+
+      - name: استخراج پروژه
+        run: unzip -q MDF_PRO_3D_Phone_Cloud_Build_v0.6.zip -d source
+
+      - name: ساخت APK
+        working-directory: source/mdf_pro_3d
+        run: gradle --no-daemon assembleDebug
+
+      - name: دریافت فایل نصب
+        uses: actions/upload-artifact@v4
+        with:
+          name: MDF-PRO-3D-APK
+          path: source/mdf_pro_3d/app/build/outputs/apk/debug/*.apk
